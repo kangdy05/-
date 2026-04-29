@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>厦门介绍 | 固网应用开发期末大作业</title>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --blue: #3e7cb5;
+      --text: #1b263b;
+      --muted: #5a6c85;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(180deg, #eef4fb 0%, #f7f9fc 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: url("https://images.unsplash.com/photo-1528989271078-63096ce3826c?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 34, 68, 0.42);
+    }
+
+    header .hero {
+      position: relative;
+      max-width: 980px;
+      padding: 40px 24px;
+      z-index: 1;
+      animation: fadeIn 1s ease;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 4vw, 4.2rem);
+      letter-spacing: 0.05em;
+    }
+
+    header p {
+      margin: 20px auto 0;
+      max-width: 720px;
+      font-size: 1.1rem;
+      color: #e8f1ff;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    nav a {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--blue);
+      border: 1px solid rgba(62, 124, 181, 0.45);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #fff;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    nav a:hover {
+      transform: translateY(-2px);
+      background: #e8f3ff;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding-bottom: 48px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(28, 50, 81, 0.08);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      animation: popIn 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.15s; }
+    .card:nth-child(3) { animation-delay: 0.2s; }
+    .card:nth-child(4) { animation-delay: 0.25s; }
+    .card:nth-child(5) { animation-delay: 0.3s; }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.55rem;
+    }
+
+    .card p,
+    .card li,
+    .card table {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card ul {
+      padding-left: 20px;
+      margin: 12px 0 0;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      margin-top: 18px;
+    }
+
+    .highlight {
+      color: #1d5cab;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(62, 124, 181, 0.12);
+      color: #235291;
+      font-size: 0.9rem;
+      margin-right: 8px;
+    }
+
+    .popup {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 310px;
+      max-width: calc(100% - 32px);
+      border-radius: 24px;
+      padding: 18px 22px;
+      background: #ffffffee;
+      box-shadow: 0 24px 58px rgba(18, 45, 93, 0.16);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px);
+      transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s;
+    }
+
+    .popup.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .popup h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .popup p {
+      margin: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .food-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .food-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(62, 124, 181, 0.15);
+      background: #f7fbff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th,
+    td {
+      border: 1px solid rgba(62, 124, 181, 0.16);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(62, 124, 181, 0.08);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 36px;
+      padding-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 860px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <span class="badge">厦门</span>
+      <h1>我的家乡：厦门</h1>
+      <p>一个融合海洋、文化、美食、建筑与浪漫的南方海港城市。下面页面展示了厦门的地理、风景、美食、人文和特产。</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#geography">地理与气候</a>
+    <a href="#scenery">风景与建筑</a>
+    <a href="#food">美食与特产</a>
+    <a href="#culture">人文与故事</a>
+    <a href="#form">互动评分</a>
+  </nav>
+
+  <main class="container">
+    <section id="geography" class="grid two-col">
+      <article class="card">
+        <h2>地理与气候</h2>
+        <p>厦门位于福建东南沿海，面向台湾海峡，属于亚热带季风气候。四季温和，冬季少雪，夏季高温但海风轻爽，是中国著名的海滨城市。</p>
+        <ul>
+          <li>位置：福建省东南部</li>
+          <li>主要岛屿：厦门岛、集美岛、海沧岛、同安岛</li>
+          <li>气候特色：温暖湿润、全年适合旅游</li>
+        </ul>
+        <img src="图片\厦门海岸线.png" alt="厦门海岸线" />
+      </article>
+
+      <article class="card">
+        <h2>城市统计</h2>
+        <p>以下表格展示了厦门的几个核心特点。</p>
+        <table>
+          <thead>
+            <tr><th>类别</th><th>内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>人口</td><td>约500万</td></tr>
+            <tr><td>旅游城市</td><td>国家5A级景区众多</td></tr>
+            <tr><td>交通</td><td>高铁、机场、港口齐全</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <section id="scenery" class="card">
+      <h2>风景与建筑</h2>
+      <p>厦门有丰富的自然风景和特色建筑，从鼓浪屿古厝到环岛路海景，每一处都充满故事。</p>
+      <div class="food-list">
+        <div class="food-item"><strong>鼓浪屿</strong>：音乐与老别墅的海岛，步行即可欣赏欧式建筑。</div>
+        <div class="food-item"><strong>曾厝垵</strong>：文青小巷、手作店与海边咖啡馆。</div>
+        <div class="food-item"><strong>环岛路</strong>：吹海风、骑单车、看海景。</div>
+      </div>
+      <img src="图片\鼓浪嶼.jpg" alt="鼓浪屿建筑" />
+    </section>
+
+    <section id="food" class="grid two-col">
+      <article class="card">
+        <h2>美食</h2>
+        <p>厦门美食以海鲜和闽南小吃著称。下面几个经典食物是每次回家必吃的。</p>
+        <ul>
+          <li>沙茶面：浓郁沙茶汤底与鲜虾、牛肉、青菜搭配。</li>
+          <li>花生汤：甜糯软滑，是厦门最受欢迎的早餐之一。</li>
+          <li>土笋冻：Q弹爽口的海鲜凉菜。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>特产</h2>
+        <p>厦门特产不仅好吃，还很适合带回学校或送给亲友。</p>
+        <div class="food-list">
+          <div class="food-item">厦门海蛎煎调味包</div>
+          <div class="food-item">鼓浪屿馅饼</div>
+          <div class="food-item">杏仁茶、花生汤预拌包</div>
+        </div>
+      </article>
+    </section>
+
+    <section id="culture" class="card">
+      <h2>人文与故事</h2>
+      <p>厦门是闽南文化的代表城市。这里有南音、传统婚礼、妈祖信仰，也有现代艺术与留学生文化。</p>
+      <p>每年还有“海峡论坛”和“厦门国际马拉松”等活动，让这座城市既有历史温度，又有国际视野。</p>
+    </section>
+
+    <section id="form" class="card">
+      <h2>互动评分</h2>
+      <p>请用下面的表单给厦门打分，填写你最喜欢的景点和美食。</p>
+      <form id="ratingForm">
+        <label>你最喜欢的厦门景点：<br />
+          <input type="text" id="favoriteSpot" name="favoriteSpot" placeholder="例如：鼓浪屿" required />
+        </label>
+        <br /><br />
+        <label>厦门美食评分（1-5）：<br />
+          <input type="number" id="foodScore" name="foodScore" min="1" max="5" value="5" required />
+        </label>
+        <br /><br />
+        <button class="btn" type="submit">提交评分</button>
+      </form>
+      <p id="formMessage" style="margin-top:18px;color:#3270c5;"></p>
+    </section>
+  </main>
+
+  <div class="popup" id="hintPopup">
+    <h3>提示</h3>
+    <p>鼠标悬停在按钮上即可查看 “美食推荐” 动画效果。</p>
+  </div>
+
+  <footer>
+    <p>主用文件：<strong>厦门介绍.html</strong> &nbsp;|&nbsp; 该页面可直接在谷歌浏览器中打开</p>
+  </footer>
+
+  <script src="./js/helloworld.js"></script>
+  <script src="./js/xiamen.js"></script>
+</body>
+</html>
